@@ -128,7 +128,7 @@ export function AIWrappedExperience() {
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/assets/ai-wrapped/astro-hero.png"
+          src="/assets/ai-wrapped/astro-hero.webp"
           alt=""
           className="animate-slow-float h-full w-full object-cover object-[24%_22%]"
         />
