@@ -21,6 +21,7 @@ import { LiquidGlassDefs } from "@/components/ai-wrapped/LiquidGlassDefs";
 import { ChromeUploadVessel } from "@/components/ai-wrapped/LiquidChromeIcons";
 import { Y2KSparkle } from "@/components/ai-wrapped/CyberOrnaments";
 import { WrappedStoryPlayer } from "@/components/ai-wrapped/WrappedStoryPlayer";
+import { Link001 } from "@/components/ui/skiper-ui/skiper40";
 import { extractJsonFromUpload } from "@/lib/ai-wrapped/zip";
 import { getSharedAudioEngine } from "@/lib/ai-wrapped/sound";
 import {
@@ -541,24 +542,23 @@ export function AIWrappedExperience() {
           100% local · Zero API keys · Nothing leaves your browser
         </p>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="font-cyber-ui text-[11.5px] text-white/45">Built by</span>
-          {[
-            { label: "X @AnkurBuilds", href: "https://x.com/AnkurBuilds" },
-            { label: "YouTube @ankurfulzele", href: "https://www.youtube.com/@ankurfulzele" },
-            { label: "GitHub @AnkurFulzele21", href: "https://github.com/AnkurFulzele21" },
-          ].map((social) => (
-            <a
-              key={social.label}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="liquid-glass-pill relative inline-flex items-center gap-1 rounded-full px-3 py-1 font-cyber-ui text-[11.5px] font-medium text-[#E2ECFF] transition duration-300 hover:bg-white/15 hover:text-white"
-            >
-              <span>{social.label}</span>
-              <ArrowUpRight strokeWidth={1.5} className="h-3 w-3 text-[#7DD3FC]" />
-            </a>
-          ))}
+          <div className="liquid-glass-pill relative inline-flex flex-wrap items-center gap-4 rounded-full px-4 py-1.5">
+            {[
+              { label: "X @AnkurBuilds", href: "https://x.com/AnkurBuilds" },
+              { label: "YouTube @ankurfulzele", href: "https://www.youtube.com/@ankurfulzele" },
+              { label: "GitHub @AnkurFulzele21", href: "https://github.com/AnkurFulzele21" },
+            ].map((social) => (
+              <Link001
+                key={social.label}
+                href={social.href}
+                className="relative z-10 font-cyber-ui text-[11.5px] font-medium text-[#E2ECFF] transition-colors duration-300 before:top-[1.45em] hover:text-[#7DD3FC]"
+              >
+                {social.label}
+              </Link001>
+            ))}
+          </div>
         </div>
       </footer>
     </main>
