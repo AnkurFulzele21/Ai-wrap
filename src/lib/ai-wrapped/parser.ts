@@ -65,100 +65,97 @@ export interface AIWrappedData {
   notes?: string;
 }
 
-export const QUICK_WRAP_PROMPT = `I want you to generate my complete, full-year "AI Wrap 2026" JSON report.
+export const QUICK_WRAP_PROMPT = `Generate my complete, full-year "AI Wrap 2026" JSON report.
 
-STRICT ZERO-BLANK / ZERO-NULL RULE (CRITICAL):
-- EVERY SINGLE FIELD BELOW IS MANDATORY.
-- NEVER leave any string empty (""), null, undefined, "N/A", "NA", "None", "Unknown", "TBD", "...", "-", or "Not enough data".
-- NEVER set any number to 0 or null. If exact yearly stats or earlier months aren't directly visible, you MUST make an intelligent, realistic best-effort estimate inferred from the conversations, projects, tone, and topics you CAN see (and mention what you estimated inside "notes").
+ZERO-REFUSAL & ZERO-BLANK RULES (CRITICAL):
+- Use whatever context you have about me: saved memories, custom instructions, projects, and past chats across 2026.
+- If you cannot see my full 12-month history or exact message counts, DO NOT refuse, DO NOT apologize, and DO NOT ask follow-up questions. Make fun, realistic best-effort estimates from what you DO know (or sharp creative defaults if this is a brand-new chat) and note what was estimated inside "notes".
+- Output ONLY ONE valid \`\`\`json ... \`\`\` code block with ZERO commentary before or after so I can paste it straight into my app.
+- Do NOT try to generate a downloadable file or run code unless needed; output the JSON block directly in chat.
+- EVERY field below is mandatory. Never leave any string empty (""), null, "N/A", "Unknown", or "<...>". Never set counts to 0 (except sorry_count if truly 0). Replace every <...> instruction below with real/estimated personalized answers and personalized integer numbers (plain digits, no commas inside numbers, valid double-quoted JSON, no trailing commas).
 
-HOW TO RESEARCH MY YEAR BEFORE WRITING JSON:
-1. DO NOT base this only on our current conversation or my single most recent project.
-2. Search ALL of my saved memories, custom instructions, projects/workspaces, and past chat history spanning the ENTIRE past 12 months (January through December 2026).
-3. Run multiple broad memory/chat searches across different months and domains (apps/code builds, design/UI, writing/content, business/strategy, research/learning, debugging, personal workflows) so my full year is captured.
-4. Use my real first name from my profile or saved memories for "user_name".
-5. Supply EXACTLY 4 distinct projects/initiatives in "year_projects" (if fewer than 4 software projects exist, include major design, learning, content, or strategy arcs from my chats), EXACTLY 5 distinct habits in "top_catchphrases", EXACTLY 4 traits in "vibe_breakdown" whose percents sum to 100, and 4 tools/themes in "signature_stack".
-
-FINAL SELF-CHECK BEFORE OUTPUT:
-Verify valid JSON syntax, zero blank strings, zero nulls, zero "N/A" or "Unknown" placeholders, and all array counts exact.
-
-Export the result as a downloadable JSON file named "ai-wrap-2026.json" (or if file download is unavailable, return ONLY a single raw JSON object — no markdown commentary before or after):
-
+\`\`\`json
 {
-  "generated_at": "2026-12-05",
-  "user_name": "My real first name from memory/profile (never blank or 'Unknown')",
-  "model_used": "Claude, ChatGPT, or Gemini",
-  "year_headline": "One crisp, memorable sentence summarizing everything I built and explored across the entire year",
-  "total_words_typed": 482110,
-  "total_estimated_hours": 96,
-  "total_messages": 2840,
-  "lines_of_code_written": 14200,
-  "longest_streak_days": 34,
-  "peak_hour_label": "1:30 AM",
-  "politeness_score": 82,
-  "top_project": "Name of my #1 most impactful project across the full year",
+  "generated_at": "2026-12-15",
+  "user_name": "<my first name from profile/memory, or 'Builder'>",
+  "model_used": "<your model name: ChatGPT, Claude, Gemini, Perplexity, or Grok>",
+  "year_headline": "<one crisp, memorable sentence summarizing what I built and explored across 2026>",
+  "total_words_typed": 412500,
+  "total_estimated_hours": 84,
+  "total_messages": 2460,
+  "lines_of_code_written": 11800,
+  "longest_streak_days": 31,
+  "peak_hour_label": "<e.g. 1:30 AM>",
+  "politeness_score": 81,
+  "please_count": 142,
+  "thank_you_count": 96,
+  "sorry_count": 14,
+  "top_project": "<name of my #1 project or recurring focus across the year>",
   "year_projects": [
     {
-      "name": "Project #1 name",
-      "era": "Q4 · Oct–Dec",
-      "category": "App / SaaS / Design / Research",
-      "highlight": "One crisp sentence on what we actually built or solved together"
+      "name": "<Project #1 name>",
+      "era": "<e.g. Q4 · Oct–Dec>",
+      "category": "<App / SaaS / Design / Content / Strategy>",
+      "highlight": "<one crisp sentence on what we actually built or solved>"
     },
     {
-      "name": "Project #2 name from earlier in the year",
-      "era": "Q3 · Jul–Sep",
-      "category": "Category",
-      "highlight": "Concrete outcome from past chats"
+      "name": "<Project #2 name>",
+      "era": "<e.g. Q3 · Jul–Sep>",
+      "category": "<category>",
+      "highlight": "<concrete outcome from chats or best estimate>"
     },
     {
-      "name": "Project #3 name from mid-year",
-      "era": "Q2 · Apr–Jun",
-      "category": "Category",
-      "highlight": "Concrete outcome from past chats"
+      "name": "<Project #3 name>",
+      "era": "<e.g. Q2 · Apr–Jun>",
+      "category": "<category>",
+      "highlight": "<concrete outcome from chats or best estimate>"
     },
     {
-      "name": "Project #4 name from early in the year",
-      "era": "Q1 · Jan–Mar",
-      "category": "Category",
-      "highlight": "Concrete outcome from past chats"
+      "name": "<Project #4 name>",
+      "era": "<e.g. Q1 · Jan–Mar>",
+      "category": "<category>",
+      "highlight": "<concrete outcome from chats or best estimate>"
     }
   ],
-  "biggest_breakthrough": "The hardest technical, creative, or strategic problem we finally cracked together this year",
-  "signature_stack": ["Next.js", "TypeScript", "Motion Design", "Product Copy"],
-  "percentile_claim": "top 3% of builders who obsess over every pixel and edge case",
-  "personality_type": "Midnight Architect",
-  "personality_caption": "2-sentence sharp, human portrait of how I think, prompt, and iterate with you across the year.",
+  "biggest_breakthrough": "<the hardest technical, creative, or strategic problem we solved together this year>",
+  "signature_stack": ["<Tool or skill 1>", "<Tool or skill 2>", "<Tool or skill 3>", "<Tool or skill 4>"],
+  "percentile_claim": "<e.g. top 3% of builders who obsess over every pixel and edge case>",
+  "personality_type": "<e.g. Midnight Architect / Relentless Shipper / Systems Crafter>",
+  "personality_caption": "<2-sentence sharp, human portrait of how I think, prompt, and iterate with you>",
   "top_catchphrases": [
-    { "phrase": "make it more premium", "count": 14, "first_seen": "Jan 18", "context_note": "Why or when I kept typing this phrase" },
-    { "phrase": "just one more thing", "count": 11, "first_seen": "Feb 09", "context_note": "Context from our actual conversations" },
-    { "phrase": "why is this failing", "count": 9, "first_seen": "Apr 03", "context_note": "Context from our actual conversations" },
-    { "phrase": "keep it clean", "count": 7, "first_seen": "Jul 14", "context_note": "Context from our actual conversations" },
-    { "phrase": "ship it tonight", "count": 5, "first_seen": "Oct 22", "context_note": "Context from our actual conversations" }
+    { "phrase": "<habit #1 I often type>", "count": 18, "first_seen": "Jan 18", "context_note": "<when or why I kept typing this>" },
+    { "phrase": "<habit #2>", "count": 13, "first_seen": "Feb 09", "context_note": "<context from my style>" },
+    { "phrase": "<habit #3>", "count": 10, "first_seen": "Apr 03", "context_note": "<context from my style>" },
+    { "phrase": "<habit #4>", "count": 8, "first_seen": "Jul 14", "context_note": "<context from my style>" },
+    { "phrase": "<habit #5>", "count": 6, "first_seen": "Oct 22", "context_note": "<context from my style>" }
   ],
   "most_legendary_thread": {
-    "description": "Specific story of our longest, wildest, or highest-stakes marathon thread this year",
-    "date_or_timeframe": "Month & approximate time (e.g. October 18, 1:40 AM)"
+    "description": "<specific story of our wildest, longest, or highest-stakes marathon session this year>",
+    "date_or_timeframe": "<month & approximate time, e.g. October 18, 1:40 AM>"
   },
-  "year_as_movie_genre": "Slow-burn midnight sci-fi thriller",
+  "year_as_movie_genre": "<e.g. Slow-burn midnight sci-fi thriller>",
   "most_repeated_request": {
-    "request": "The instruction or creative standard I asked you for over and over all year",
+    "request": "<the instruction or creative standard I asked you for most often>",
     "count": 19,
     "first_appeared": "February 2026",
-    "caption": "Short witty observation about this habit"
+    "caption": "<short witty observation about this habit>"
   },
   "vibe_breakdown": [
-    { "trait": "Systems Builder", "percent": 42 },
-    { "trait": "Pixel Perfectionist", "percent": 28 },
-    { "trait": "Late-Night Debugger", "percent": 19 },
-    { "trait": "Polite Co-Pilot", "percent": 11 }
+    { "trait": "<Trait 1>", "percent": 40 },
+    { "trait": "<Trait 2>", "percent": 28 },
+    { "trait": "<Trait 3>", "percent": 20 },
+    { "trait": "<Trait 4>", "percent": 12 }
   ],
-  "relationship_caption": "1 sentence describing our dynamic across the full year",
-  "scene_from_your_year": "A vivid, cinematic 1-sentence snapshot of me working with you across 2026",
-  "notes": "Briefly explain which parts came from saved memories/past threads vs estimates"
-}`;
+  "relationship_caption": "<1 sentence describing our working dynamic across the year>",
+  "scene_from_your_year": "<1 vivid, cinematic sentence of me working with you in 2026>",
+  "notes": "<briefly note which parts came from memory/past chats vs best-effort estimates>"
+}
+\`\`\`
+
+CHECK BEFORE ANSWERING: Confirm exact array lengths (4 year_projects, 4 signature_stack, 5 top_catchphrases, 4 vibe_breakdown summing to 100), zero <...> placeholders left untouched, and valid JSON inside a single \`\`\`json block.`;
 
 const BLANK_PLACEHOLDER_RE =
-  /^(null|undefined|n\/?a|none|unknown|tbd|varies|unavailable|not available|not applicable|not enough data|cannot determine|can'?t determine|insufficient data|no data|\.{2,}|-+|\?+)$/i;
+  /^(null|undefined|n\/?a|none|unknown|tbd|varies|unavailable|not available|not applicable|not enough data|cannot determine|can'?t determine|insufficient data|no data|\.{2,}|-+|\?+|<[^>]+>)$/i;
 
 function cleanText(val: unknown, fallback: string): string {
   if (typeof val !== "string" && typeof val !== "number") return fallback;
@@ -579,26 +576,164 @@ export function parseExportedData(raw: unknown, customName?: string): AIWrappedD
   };
 }
 
-export function parseQuickPromptJson(rawText: string, customName?: string): AIWrappedData {
-  const cleaned = rawText
-    .replace(/```json/gi, "")
-    .replace(/```/g, "")
-    .trim();
+function stripJsonCommentsStringSafe(input: string): string {
+  const normalizedQuotes = input
+    .replace(/[\u201C\u201D]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'");
 
-  const firstBrace = cleaned.indexOf("{");
-  const lastBrace = cleaned.lastIndexOf("}");
-  if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+  let out = "";
+  let inString = false;
+  let escaped = false;
+
+  for (let i = 0; i < normalizedQuotes.length; i += 1) {
+    const ch = normalizedQuotes[i];
+    const next = normalizedQuotes[i + 1];
+
+    if (inString) {
+      out += ch;
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+      out += ch;
+      continue;
+    }
+
+    if (ch === "/" && next === "/") {
+      while (i < normalizedQuotes.length && normalizedQuotes[i] !== "\n") {
+        i += 1;
+      }
+      if (i < normalizedQuotes.length) out += "\n";
+      continue;
+    }
+
+    if (ch === "/" && next === "*") {
+      i += 2;
+      while (
+        i < normalizedQuotes.length &&
+        !(normalizedQuotes[i] === "*" && normalizedQuotes[i + 1] === "/")
+      ) {
+        i += 1;
+      }
+      i += 1;
+      continue;
+    }
+
+    out += ch;
+  }
+
+  return out;
+}
+
+function extractBalancedJsonObject(text: string): string | null {
+  const start = text.indexOf("{");
+  if (start === -1) return null;
+
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let i = start; i < text.length; i += 1) {
+    const ch = text[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      depth += 1;
+    } else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return text.slice(start, i + 1);
+      }
+    }
+  }
+
+  const lastBrace = text.lastIndexOf("}");
+  return lastBrace > start ? text.slice(start, lastBrace + 1) : null;
+}
+
+function tryParseJsonCandidate(candidate: string): Record<string, unknown> | null {
+  const trimmed = candidate.trim();
+  if (!trimmed) return null;
+
+  try {
+    const direct = JSON.parse(trimmed);
+    if (direct && typeof direct === "object" && !Array.isArray(direct)) {
+      return direct as Record<string, unknown>;
+    }
+  } catch {
+    // Fall through to safe LLM output sanitization
+  }
+
+  const sanitized = stripJsonCommentsStringSafe(trimmed)
+    .replace(/:\s*(\d{1,3}(?:,\d{3})+)(?=\s*[,}\]\r\n])/g, (_, num: string) => {
+      return `: ${num.replace(/,/g, "")}`;
+    })
+    .replace(/,\s*([}\]])/g, "$1");
+
+  try {
+    const parsed = JSON.parse(sanitized);
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+      return parsed as Record<string, unknown>;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+function extractAndSanitizeJson(rawText: string): Record<string, unknown> {
+  const candidates: string[] = [];
+
+  const fenceRe = /```(?:json)?\s*([\s\S]*?)```/gi;
+  for (const match of rawText.matchAll(fenceRe)) {
+    const inner = match[1]?.trim();
+    if (inner) {
+      const balanced = extractBalancedJsonObject(inner);
+      if (balanced) candidates.push(balanced);
+    }
+  }
+
+  const fallbackBalanced = extractBalancedJsonObject(rawText);
+  if (fallbackBalanced) {
+    candidates.push(fallbackBalanced);
+  }
+
+  if (candidates.length === 0) {
     throw new Error(
-      "Could not find a JSON object in that input. Make sure you copied or uploaded the full AI Wrap JSON."
+      "Could not find a JSON object in that input. Make sure you copied the full AI Wrap JSON."
     );
   }
 
-  let obj: Record<string, unknown>;
-  try {
-    obj = JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
-  } catch {
-    throw new Error("The JSON file or text has a formatting syntax error.");
+  for (const candidate of candidates) {
+    const parsed = tryParseJsonCandidate(candidate);
+    if (parsed) return parsed;
   }
+
+  throw new Error("The JSON file or text has a formatting syntax error.");
+}
+
+export function parseQuickPromptJson(rawText: string, customName?: string): AIWrappedData {
+  const obj = extractAndSanitizeJson(rawText);
 
   const userName =
     cleanText(customName, "") ||
@@ -687,24 +822,26 @@ export function parseQuickPromptJson(rawText: string, customName?: string): AIWr
       : [platform, "Systems Design", "Iteration", "Craft"];
 
   const percentileClaim = cleanText(
-    obj.percentile_claim,
+    obj.percentile_claim ?? obj.percentileClaim,
     "top 3% of people who argue with AI about edge cases"
   );
   const personalityType = cleanText(
-    obj.personality_type ?? obj.archetypeTitle,
+    obj.personality_type ?? obj.personalityType ?? obj.archetypeTitle,
     "Midnight Architect"
   );
   const personalityCaption = cleanText(
-    obj.personality_caption ?? obj.archetypeRoast,
+    obj.personality_caption ?? obj.personalityCaption ?? obj.archetypeRoast,
     `Sent ${totalMessages.toLocaleString()} messages across ${totalHours} hours of deep focus.`
   );
 
   // Catchphrases (#1 to #5)
   const rawCatch = Array.isArray(obj.top_catchphrases)
     ? obj.top_catchphrases
-    : Array.isArray(obj.topTopics)
-      ? obj.topTopics
-      : [];
+    : Array.isArray(obj.topCatchphrases)
+      ? obj.topCatchphrases
+      : Array.isArray(obj.topTopics)
+        ? obj.topTopics
+        : [];
 
   const fallbackPhrases = [
     { phrase: "make it more premium", count: 14 },
@@ -736,36 +873,45 @@ export function parseQuickPromptJson(rawText: string, customName?: string): AIWr
     };
   });
 
-  const legRaw = (obj.most_legendary_thread && typeof obj.most_legendary_thread === "object"
-    ? obj.most_legendary_thread
+  const legSource = obj.most_legendary_thread ?? obj.mostLegendaryThread;
+  const legRaw = (legSource && typeof legSource === "object"
+    ? legSource
     : {}) as Record<string, unknown>;
   const mostLegendaryThread = {
     description: cleanText(
       legRaw.description,
       `Took ${topProject} from zero to production in one relentless late-night sprint.`
     ),
-    dateOrTimeframe: cleanText(legRaw.date_or_timeframe, "October 2026"),
+    dateOrTimeframe: cleanText(
+      legRaw.date_or_timeframe ?? legRaw.dateOrTimeframe,
+      "October 2026"
+    ),
   };
 
   const yearAsMovieGenre = cleanText(
-    obj.year_as_movie_genre,
+    obj.year_as_movie_genre ?? obj.yearAsMovieGenre,
     "Slow-burn debugging thriller"
   );
 
-  const repRaw = (obj.most_repeated_request && typeof obj.most_repeated_request === "object"
-    ? obj.most_repeated_request
+  const repSource = obj.most_repeated_request ?? obj.mostRepeatedRequest;
+  const repRaw = (repSource && typeof repSource === "object"
+    ? repSource
     : {}) as Record<string, unknown>;
   const mostRepeatedRequest = {
     request: cleanText(repRaw.request, topCatchphrases[0].phrase),
     count: cleanNumber(repRaw.count, topCatchphrases[0].count, 1),
-    firstAppeared: cleanText(repRaw.first_appeared, "January 2026"),
+    firstAppeared: cleanText(repRaw.first_appeared ?? repRaw.firstAppeared, "January 2026"),
     caption: cleanText(
       repRaw.caption,
       "Like hitting replay on your favorite song until it hits perfection."
     ),
   };
 
-  const rawVibe = Array.isArray(obj.vibe_breakdown) ? obj.vibe_breakdown : [];
+  const rawVibe = Array.isArray(obj.vibe_breakdown)
+    ? obj.vibe_breakdown
+    : Array.isArray(obj.vibeBreakdown)
+      ? obj.vibeBreakdown
+      : [];
   const fallbackVibe = [
     { trait: "Midnight architect", percent: 38 },
     { trait: "Pixel perfectionist", percent: 29 },
@@ -798,17 +944,29 @@ export function parseQuickPromptJson(rawText: string, customName?: string): AIWr
   });
 
   const relationshipCaption = cleanText(
-    obj.relationship_caption,
+    obj.relationship_caption ?? obj.relationshipCaption,
     `${totalMessages.toLocaleString()} messages together — closer than most human coworkers.`
   );
   const sceneFromYourYear = cleanText(
-    obj.scene_from_your_year,
+    obj.scene_from_your_year ?? obj.sceneFromYourYear,
     "1:30 AM, glass of water on the desk, 40 open tabs, refusing to quit until it works."
   );
 
-  const pleaseCount = cleanNumber(obj.pleaseCount, Math.round(totalMessages * 0.08), 1);
-  const thankYouCount = cleanNumber(obj.thankYouCount, Math.round(totalMessages * 0.05), 1);
-  const sorryCount = cleanNumber(obj.sorryCount, Math.round(totalMessages * 0.01), 0);
+  const pleaseCount = cleanNumber(
+    obj.please_count ?? obj.pleaseCount,
+    Math.round(totalMessages * 0.08),
+    1
+  );
+  const thankYouCount = cleanNumber(
+    obj.thank_you_count ?? obj.thankYouCount,
+    Math.round(totalMessages * 0.05),
+    1
+  );
+  const sorryCount = cleanNumber(
+    obj.sorry_count ?? obj.sorryCount,
+    Math.round(totalMessages * 0.01),
+    0
+  );
   const parsedPolitenessScore = cleanNumber(
     obj.politeness_score ?? obj.politenessScore,
     0,
@@ -820,7 +978,7 @@ export function parseQuickPromptJson(rawText: string, customName?: string): AIWr
       : Math.min(99, Math.max(24, Math.round(((pleaseCount + thankYouCount) / totalMessages) * 180 + 48)));
 
   return {
-    generatedAt: cleanText(obj.generated_at, "2026-12-05"),
+    generatedAt: cleanText(obj.generated_at ?? obj.generatedAt, "2026-12-15"),
     userName,
     platform,
     year: 2026,

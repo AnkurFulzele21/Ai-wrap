@@ -47,7 +47,7 @@ export function AIWrappedExperience() {
   const audio = useRef(getSharedAudioEngine());
   const [muted, setMuted] = useState(() => audio.current.isMuted());
   const [tab, setTab] = useState<LaunchTab>("prompt");
-  const [showPasteBox, setShowPasteBox] = useState(false);
+  const [showPasteBox, setShowPasteBox] = useState(true);
   const [userName, setUserName] = useState("");
   const [activeWrapped, setActiveWrapped] = useState<AIWrappedData | null>(null);
   const [lastCompletedData, setLastCompletedData] = useState<AIWrappedData | null>(null);
@@ -331,11 +331,10 @@ export function AIWrappedExperience() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
                       <p className="font-cyber-display text-[13px] font-bold text-white">
-                        1. Copy the deep prompt → run in your LLM
+                        1. Copy the universal prompt → run in ChatGPT, Claude, Gemini, Perplexity or Grok
                       </p>
                       <p className="font-cyber-ui text-[11px] leading-snug text-white/75">
-                        2. Your AI scans your full year across all chats &amp; writes{" "}
-                        <span className="text-[#93C5FD]">ai-wrap-2026.json</span>.
+                        2. Copy the single JSON code block it replies with &amp; paste it below.
                       </p>
                     </div>
                     <button
