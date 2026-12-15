@@ -65,97 +65,120 @@ export interface AIWrappedData {
   notes?: string;
 }
 
-export const QUICK_WRAP_PROMPT = `Generate my complete, full-year "AI Wrap 2026" JSON report.
+export const QUICK_WRAP_PROMPT = `Analyze my full 2026 history with you and return a deeply personal, ultra-sharp "AI Wrap 2026" report as ONE valid JSON block.
 
-ZERO-REFUSAL & ZERO-BLANK RULES (CRITICAL):
-- Use whatever context you have about me: saved memories, custom instructions, projects, and past chats across 2026.
-- If you cannot see my full 12-month history or exact message counts, DO NOT refuse, DO NOT apologize, and DO NOT ask follow-up questions. Make fun, realistic best-effort estimates from what you DO know (or sharp creative defaults if this is a brand-new chat) and note what was estimated inside "notes".
-- Output ONLY ONE valid \`\`\`json ... \`\`\` code block with ZERO commentary before or after so I can paste it straight into my app.
-- Do NOT try to generate a downloadable file or run code unless needed; output the JSON block directly in chat.
-- EVERY field below is mandatory. Never leave any string empty (""), null, "N/A", "Unknown", or "<...>". Never set counts to 0 (except sorry_count if truly 0). Replace every <...> instruction below with real/estimated personalized answers and personalized integer numbers (plain digits, no commas inside numbers, valid double-quoted JSON, no trailing commas).
+HOW TO PERSONALIZE FROM MY REAL CONTEXT (CRITICAL):
+- Inspect EVERY signal you can access about me: saved memories, custom instructions, projects, uploaded files, coding/writing style, and our conversation history across 2026.
+- Cite REAL specifics — my actual project names, recurring goals, tech/creative tools, real verbal tics, and late-night obsession loops. Never invent generic filler like "App 1" or vague corporate fluff.
+- Tone & Editorial Craft: Write like Spotify Wrapped directed by a sharp, observant creative director — punchy, specific, memorable, slightly witty, and 100% human.
+- BANNED AI CLICHÉS: Never use "delve", "tapestry", "testament", "unwavering", "embarked on a journey", "cutting-edge", "leveraged", "seamlessly", or "elevate your workflow".
+
+ZERO-REFUSAL & ZERO-BLANK RULES:
+- If you do not have access to exact 12-month telemetry or full thread history, DO NOT refuse, apologize, or ask clarifying questions. Estimate realistic, individualized numbers and insights from whatever context you DO have (or creative defaults grounded in this thread if brand new), and briefly mention what was estimated in "notes".
+- Output ONLY ONE valid \`\`\`json ... \`\`\` code block with ZERO text before or after so it pastes straight into my web app.
+- Do NOT generate a downloadable file or run code; reply directly in chat with the JSON block.
+- Keep copy tight and card-ready (respect the max lengths below), leave ZERO empty strings ("") or <...> placeholders, use plain integer digits (no commas inside numbers), and keep valid double-quoted JSON with no trailing commas.
 
 \`\`\`json
 {
   "generated_at": "2026-12-15",
-  "user_name": "<my first name from profile/memory, or 'Builder'>",
-  "model_used": "<your model name: ChatGPT, Claude, Gemini, Perplexity, or Grok>",
-  "year_headline": "<one crisp, memorable sentence summarizing what I built and explored across 2026>",
-  "total_words_typed": 412500,
-  "total_estimated_hours": 84,
-  "total_messages": 2460,
-  "lines_of_code_written": 11800,
-  "longest_streak_days": 31,
-  "peak_hour_label": "<e.g. 1:30 AM>",
-  "politeness_score": 81,
-  "please_count": 142,
-  "thank_you_count": 96,
-  "sorry_count": 14,
-  "top_project": "<name of my #1 project or recurring focus across the year>",
+  "user_name": "<my first name from memory/profile, or 'Builder'>",
+  "model_used": "<your exact model/platform: ChatGPT, Claude, Gemini, Perplexity, or Grok>",
+  "year_headline": "<max 115 chars: one punchy editorial line capturing my whole 2026 arc>",
+  "total_words_typed": "<integer: realistic 2026 word count estimate based on my session volume, NOT 0>",
+  "total_estimated_hours": "<integer: realistic hours spent collaborating across 2026, NOT 0>",
+  "total_messages": "<integer: realistic total prompts sent across 2026, NOT 0>",
+  "lines_of_code_written": "<integer: realistic code/script/markup lines shipped together, NOT 0>",
+  "longest_streak_days": "<integer: longest consecutive-day streak in 2026, NOT 0>",
+  "peak_hour_label": "<most likely peak hour e.g. '1:30 AM' or '11:15 PM'>",
+  "politeness_score": "<integer 1-100 measuring how polite/direct my prompting style is>",
+  "please_count": "<integer: estimated times I wrote 'please' or polite phrasing, NOT 0>",
+  "thank_you_count": "<integer: estimated times I thanked you or hyped a good answer, NOT 0>",
+  "sorry_count": "<integer: estimated apologies/corrections, 0 allowed if truly never>",
+  "top_project": "<max 30 chars: exact name of my #1 obsession/project from 2026>",
   "year_projects": [
     {
-      "name": "<Project #1 name>",
-      "era": "<e.g. Q4 · Oct–Dec>",
-      "category": "<App / SaaS / Design / Content / Strategy>",
-      "highlight": "<one crisp sentence on what we actually built or solved>"
+      "name": "<max 28 chars: Project #1>",
+      "era": "<short quarter tag e.g. Q4 · Oct–Dec>",
+      "category": "<1-word tag: SaaS / App / Brand / Writing / Growth / AI>",
+      "highlight": "<max 95 chars: concrete milestone or hardest feature we shipped>"
     },
     {
-      "name": "<Project #2 name>",
+      "name": "<max 28 chars: Project #2>",
       "era": "<e.g. Q3 · Jul–Sep>",
-      "category": "<category>",
-      "highlight": "<concrete outcome from chats or best estimate>"
+      "category": "<1-word category>",
+      "highlight": "<max 95 chars: concrete milestone or pivot>"
     },
     {
-      "name": "<Project #3 name>",
+      "name": "<max 28 chars: Project #3>",
       "era": "<e.g. Q2 · Apr–Jun>",
-      "category": "<category>",
-      "highlight": "<concrete outcome from chats or best estimate>"
+      "category": "<1-word category>",
+      "highlight": "<max 95 chars: concrete milestone>"
     },
     {
-      "name": "<Project #4 name>",
+      "name": "<max 28 chars: Project #4>",
       "era": "<e.g. Q1 · Jan–Mar>",
-      "category": "<category>",
-      "highlight": "<concrete outcome from chats or best estimate>"
+      "category": "<1-word category>",
+      "highlight": "<max 95 chars: early-year sprint or experiment>"
     }
   ],
-  "biggest_breakthrough": "<the hardest technical, creative, or strategic problem we solved together this year>",
-  "signature_stack": ["<Tool or skill 1>", "<Tool or skill 2>", "<Tool or skill 3>", "<Tool or skill 4>"],
-  "percentile_claim": "<e.g. top 3% of builders who obsess over every pixel and edge case>",
-  "personality_type": "<e.g. Midnight Architect / Relentless Shipper / Systems Crafter>",
-  "personality_caption": "<2-sentence sharp, human portrait of how I think, prompt, and iterate with you>",
+  "biggest_breakthrough": "<max 120 chars: the single hardest technical, creative, or strategic wall we broke through together>",
+  "signature_stack": ["<Tool/Skill 1>", "<Tool/Skill 2>", "<Tool/Skill 3>", "<Tool/Skill 4>"],
+  "percentile_claim": "<max 58 chars WITHOUT 'you are in the': e.g. 'top 2% of builders who obsess over every pixel'>",
+  "personality_type": "<2 to 4 vivid title-case words: e.g. 'Midnight Systems Architect'>",
+  "personality_caption": "<max 175 chars: 2 sharp sentences about how I think, prompt, and push you for better work>",
   "top_catchphrases": [
-    { "phrase": "<habit #1 I often type>", "count": 18, "first_seen": "Jan 18", "context_note": "<when or why I kept typing this>" },
-    { "phrase": "<habit #2>", "count": 13, "first_seen": "Feb 09", "context_note": "<context from my style>" },
-    { "phrase": "<habit #3>", "count": 10, "first_seen": "Apr 03", "context_note": "<context from my style>" },
-    { "phrase": "<habit #4>", "count": 8, "first_seen": "Jul 14", "context_note": "<context from my style>" },
-    { "phrase": "<habit #5>", "count": 6, "first_seen": "Oct 22", "context_note": "<context from my style>" }
+    { "phrase": "<max 32 chars, no outer quotes: my #1 actual verbal tic>", "count": "<integer>", "first_seen": "<Mmm DD>", "context_note": "<max 70 chars: when I drop this>" },
+    { "phrase": "<max 32 chars: #2 recurring habit>", "count": "<integer>", "first_seen": "<Mmm DD>", "context_note": "<max 70 chars>" },
+    { "phrase": "<max 32 chars: #3 recurring habit>", "count": "<integer>", "first_seen": "<Mmm DD>", "context_note": "<max 70 chars>" },
+    { "phrase": "<max 32 chars: #4 recurring habit>", "count": "<integer>", "first_seen": "<Mmm DD>", "context_note": "<max 70 chars>" },
+    { "phrase": "<max 32 chars: #5 recurring habit>", "count": "<integer>", "first_seen": "<Mmm DD>", "context_note": "<max 70 chars>" }
   ],
   "most_legendary_thread": {
-    "description": "<specific story of our wildest, longest, or highest-stakes marathon session this year>",
-    "date_or_timeframe": "<month & approximate time, e.g. October 18, 1:40 AM>"
+    "description": "<max 150 chars: vivid story of our wildest debugging, launch, or brainstorming marathon>",
+    "date_or_timeframe": "<Month + approximate hour, e.g. Oct 18 · 1:40 AM>"
   },
-  "year_as_movie_genre": "<e.g. Slow-burn midnight sci-fi thriller>",
+  "year_as_movie_genre": "<max 42 chars: e.g. 'Neon Midnight Cyber-Thriller'>",
   "most_repeated_request": {
-    "request": "<the instruction or creative standard I asked you for most often>",
-    "count": 19,
-    "first_appeared": "February 2026",
-    "caption": "<short witty observation about this habit>"
+    "request": "<max 60 chars, no outer quotes: the standard or instruction I asked for most>",
+    "count": "<integer>",
+    "first_appeared": "<Month 2026>",
+    "caption": "<max 85 chars: witty 1-line observation about why I never let this go>"
   },
   "vibe_breakdown": [
-    { "trait": "<Trait 1>", "percent": 40 },
-    { "trait": "<Trait 2>", "percent": 28 },
-    { "trait": "<Trait 3>", "percent": 20 },
-    { "trait": "<Trait 4>", "percent": 12 }
+    { "trait": "<2-3 word style trait>", "percent": 40 },
+    { "trait": "<2-3 word style trait>", "percent": 28 },
+    { "trait": "<2-3 word style trait>", "percent": 20 },
+    { "trait": "<2-3 word style trait>", "percent": 12 }
   ],
-  "relationship_caption": "<1 sentence describing our working dynamic across the year>",
-  "scene_from_your_year": "<1 vivid, cinematic sentence of me working with you in 2026>",
-  "notes": "<briefly note which parts came from memory/past chats vs best-effort estimates>"
+  "relationship_caption": "<max 125 chars: 1 unforgettable line capturing our 2026 dynamic>",
+  "scene_from_your_year": "<max 135 chars: 1 cinematic visual snapshot of me working with you at my peak>",
+  "notes": "<briefly summarize what came from saved memory/chats vs best-effort estimation>"
 }
 \`\`\`
 
-CHECK BEFORE ANSWERING: Confirm exact array lengths (4 year_projects, 4 signature_stack, 5 top_catchphrases, 4 vibe_breakdown summing to 100), zero <...> placeholders left untouched, and valid JSON inside a single \`\`\`json block.`;
+FINAL CHECK BEFORE RESPONDING: Verify exact counts (4 year_projects, 4 signature_stack, 5 top_catchphrases, 4 vibe_breakdown summing to 100), every "<integer: ...>" replaced by plain unquoted numbers (e.g. 1420), zero <...> placeholders left anywhere, and strictly ONE \`\`\`json block.`;
 
 const BLANK_PLACEHOLDER_RE =
   /^(null|undefined|n\/?a|none|unknown|tbd|varies|unavailable|not available|not applicable|not enough data|cannot determine|can'?t determine|insufficient data|no data|\.{2,}|-+|\?+|<[^>]+>)$/i;
+
+function stripOuterQuotes(text: string): string {
+  return text
+    .replace(/^[\s"'“”‘’]+/, "")
+    .replace(/[\s"'“”‘’]+$/, "")
+    .trim();
+}
+
+function normalizePercentileClaim(raw: string): string {
+  let cleaned = raw
+    .replace(/^(you(?:'re| are)\s+in\s+(?:the\s+)?|in\s+the\s+|the\s+)/i, "")
+    .replace(/[.!?]+$/, "")
+    .trim();
+  if (!cleaned) {
+    cleaned = "top 3% of people who argue with AI about edge cases";
+  }
+  return cleaned;
+}
 
 function cleanText(val: unknown, fallback: string): string {
   if (typeof val !== "string" && typeof val !== "number") return fallback;
@@ -821,9 +844,11 @@ export function parseQuickPromptJson(rawText: string, customName?: string): AIWr
       ? cleanedStack
       : [platform, "Systems Design", "Iteration", "Craft"];
 
-  const percentileClaim = cleanText(
-    obj.percentile_claim ?? obj.percentileClaim,
-    "top 3% of people who argue with AI about edge cases"
+  const percentileClaim = normalizePercentileClaim(
+    cleanText(
+      obj.percentile_claim ?? obj.percentileClaim,
+      "top 3% of people who argue with AI about edge cases"
+    )
   );
   const personalityType = cleanText(
     obj.personality_type ?? obj.personalityType ?? obj.archetypeTitle,
@@ -855,7 +880,9 @@ export function parseQuickPromptJson(rawText: string, customName?: string): AIWr
     const src = (rawCatch[i] && typeof rawCatch[i] === "object"
       ? rawCatch[i]
       : fallbackPhrases[i]) as Record<string, unknown>;
-    const phrase = cleanText(src.phrase ?? src.name, fallbackPhrases[i].phrase);
+    const phrase =
+      stripOuterQuotes(cleanText(src.phrase ?? src.name, fallbackPhrases[i].phrase)) ||
+      fallbackPhrases[i].phrase;
     const count = cleanNumber(src.count ?? src.prompts, fallbackPhrases[i].count, 1);
     return {
       rank: i + 1,
@@ -898,7 +925,9 @@ export function parseQuickPromptJson(rawText: string, customName?: string): AIWr
     ? repSource
     : {}) as Record<string, unknown>;
   const mostRepeatedRequest = {
-    request: cleanText(repRaw.request, topCatchphrases[0].phrase),
+    request:
+      stripOuterQuotes(cleanText(repRaw.request, topCatchphrases[0].phrase)) ||
+      topCatchphrases[0].phrase,
     count: cleanNumber(repRaw.count, topCatchphrases[0].count, 1),
     firstAppeared: cleanText(repRaw.first_appeared ?? repRaw.firstAppeared, "January 2026"),
     caption: cleanText(
